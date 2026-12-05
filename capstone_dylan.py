@@ -10,7 +10,7 @@
 
 # Beginning the script, using the Quick Start code 
 import pandas as pd 
-import matplotlib as plt
+import matplotlib.pyplot as plt
 import seaborn as sns 
 # Beginning, Quick start
 df = pd.read_csv("data/capstone_ticket_sales.csv")   
@@ -49,7 +49,7 @@ df["tickets"] = df["tickets"].fillna(df["tickets"].median())
 # that value_counts() shows
 df["event_type"] = df["event_type"].str.strip().str.title()
 df["event_type"] = df["event_type"].replace(
-    {"Concrt": "Concert ", "Furnitu Re": "Furniture"}
+    {"Concrt": "Concert", "Family  Show": "Family Show"}
 )
 print(df["event_type"].value_counts(dropna=False))
 
@@ -67,6 +67,22 @@ print(df.describe())
 print("\nRevenue by event type:")
 print(df.groupby("event_type")["revenue"].sum().sort_values(ascending=False))
 
+# ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
+# Which event type generates the most revenue? 
+# Basically same code as above, but just wrote again for business question
+revenue_by_event = df.groupby("event_type")["revenue"].sum().sort_values(ascending=False)
+print(revenue_by_event)
 
+revenue_by_event = df.groupby("event_type")["revenue"].sum()
 
+plt.figure(figsize=(8, 5))
+plt.bar(revenue_by_event.index, revenue_by_event.values, color = "skyblue")
+plt.title("Revenue by Event Type")
+plt.xlabel("Event Type")
+plt.ylabel("Revenue ($) Thousands")
+plt.yticks(range(0, 1300000, 100000))
+plt.ticklabel_format(style='plain', axis='y')
+plt.tight_layout()
+plt.savefig("charts/revenue_by_event_type.png", dpi=150)
+plt.show()
 
