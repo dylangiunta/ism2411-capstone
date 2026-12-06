@@ -1,6 +1,6 @@
 # ISM2411 Capstone - Ticket Sales Analysis
 # Author : Dylan Giunta 
-# Date : 12/x/26
+# Date : 12/5/26
 # Business Questions 
 # 1. Which event type generates the most revenue? 
 # 2. How does revenue change over the course of the year? 
