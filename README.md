@@ -1,11 +1,31 @@
 # ISM2411 Capstone Project
 
-## Overview
+Dylan Giunta
 
-This project analyzes ticket sales data using Python, Pandas, and Matplotlib.
+## Video Demonstration
 
-Three business questions are answered:
+Video Link: [PASTE VIDEO LINK HERE]
 
-1. Which event type generates the most revenue?
-2. How does revenue change throughout the year?
-3. Which sales channel generates the most revenue?
+## Required Packages
+
+Install the required packages before running the script:
+
+```bash
+pip install pandas matplotlib seaborn
+```
+
+## Activate Virtual Environment
+
+From the project folder:
+
+```bash
+source .venv/bin/activate
+```
+
+## Run the Project
+
+From the root project folder:
+
+```bash
+python3 capstone_dylan.py
+```
