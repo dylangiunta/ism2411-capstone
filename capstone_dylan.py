@@ -34,7 +34,8 @@ df["purchase_date"] = pd.to_datetime(df["purchase_date"], errors="coerce")
 df["ticket_price"] = df["ticket_price"].str.replace("$", "", regex=False)
 df["ticket_price"] = df["ticket_price"].str.replace(",", "", regex=False).astype(float)
 
-# Exclude returns (negative unit_price)
+# Exclude returns (negative ticket_price)
+df = df[df["ticket_price"] >= 0]
 # Reason: question focuses on forward sales; returns analyzed separately
 df = df[df["tickets"] >= 0]
 
@@ -74,7 +75,7 @@ revenue_by_event = df.groupby("event_type")["revenue"].sum().sort_values(ascendi
 print(revenue_by_event)
 
 revenue_by_event = df.groupby("event_type")["revenue"].sum()
-
+# Creating a bar graph showing total revenue for the year by event type 
 plt.figure(figsize=(8, 5))
 plt.bar(revenue_by_event.index, revenue_by_event.values, color = "skyblue")
 plt.title("Revenue by Event Type")
@@ -86,14 +87,15 @@ plt.tight_layout()
 plt.savefig("charts/revenue_by_event_type.png", dpi=150)
 plt.show()
 
-# Finding - Event type Concert generated approximately $1.19 million in revenue, which represents about 47% of total revenue.
+# Finding - Concert events generated approximately $1.26 million in revenue, which is more than three times more than Hockey events ($400,000) and more than seven times more than Family Show events ($170,000).  
+
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # How does revenue change over time? 
 monthly_revenue = df.groupby("month")["revenue"].sum()
 print("\nMonthly Revenue:")
 print(monthly_revenue)
-
+# Creating a line plot to show the trend in revenue from month to month 
 plt.figure(figsize=(8,5))
 
 plt.plot(monthly_revenue.index, monthly_revenue.values, marker = "o")
@@ -107,8 +109,8 @@ plt.tight_layout()
 plt.savefig("charts/monthly_revenue.png", dpi= 150)
 plt.show()
 
-# Finding - Month 8 generated approximately $125,000 in revenue, representing a decline of nearly 50% compared to Month 7's revenue of approximately $248,000.
-
+# Finding - Months 4, 6, 7 and 9 were the strongest-performing months, each generating around $245,000 or more in revenue, while Months 3, 8, 10, 11 and 12 remained below $200,000.  
+ 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # Which sales channel generates the most revenue? 
 channel_revenue = df.groupby("sales_channel")["revenue"].sum()
@@ -117,7 +119,7 @@ print("\nRevenue by Sales Channel:")
 print(channel_revenue.sort_values(ascending=False)) 
 
 channel_revenue = channel_revenue.sort_values(ascending=False)
-
+# Creating another bar plot to show the different ways tickets were purchased
 plt.figure(figsize=(8,5))
 plt.bar(channel_revenue.index, channel_revenue.values, color = "lightgreen")
 plt.title("Revenue by Sales Channel")
@@ -129,7 +131,7 @@ plt.tight_layout()
 plt.savefig("charts/sales_channel_revenue.png", dpi = 150)
 plt.show()
 
-# Finding - Website generated approximately $870,000 in revenue, which represents about 35% of total revenue and exceeds Box Office revenue by roughly 130%.
+# Finding - The Website and Mobile App channels combined generated approximately $1.67 million in revenue, accounting for nearly double the revenue than  Reseller and Box Office channels combined for ($870,000).  
 
 df.to_csv("data/clean_data.csv", index=False)
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
