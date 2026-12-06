@@ -7,7 +7,9 @@
 # 3. Which sales channel generates the most revenue? 
 
 # AI Disclosure 
-
+# Yes, I did use AI to help me complete this assignment. I used it to help me fix my graph, because one of them had the top of the y axis in scientific notation. 
+# AI also helped me understand some error outputs that I encountered, with certain key errors because I simply had forgot to edit the template to match my code. 
+# That is how I used AI on this assignment. 
 # Beginning the script, using the Quick Start code 
 import pandas as pd 
 import matplotlib.pyplot as plt
