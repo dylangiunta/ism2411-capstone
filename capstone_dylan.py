@@ -60,7 +60,7 @@ print(df["event_type"].value_counts(dropna=False))
 df = df.drop_duplicates()
 print("Clean shape:", df.shape)
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
-df["revenue"] = df["ticket_price"] * df["tickets"]
+df["revenue"] = df["ticket_price"] * df["tickets"].round(2)
 df["month"] = df["purchase_date"].dt.month
 df["quarter"] = df["purchase_date"].dt.quarter
 
