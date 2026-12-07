@@ -11,7 +11,7 @@ Video Link: https://usfedu-my.sharepoint.com/:v:/r/personal/dylanmgiunta_usf_edu
 Install the required packages:
 
 ```bash
-pip install pandas matplotlib seaborn
+pip install pandas matplotlib.pyplot
 ```
 
 ## Virtual Environment (Optional)
