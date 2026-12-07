@@ -13,7 +13,6 @@
 # Beginning the script, using the Quick Start code 
 import pandas as pd 
 import matplotlib.pyplot as plt
-import seaborn as sns 
  # ── 1. LOAD ───────────────────────────────────────────────────
 df = pd.read_csv("data/capstone_ticket_sales.csv")   
 print(df.shape)
