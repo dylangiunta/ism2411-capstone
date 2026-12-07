@@ -149,11 +149,13 @@ top_channel_revenue = channel_revenue.max()
 print(f"\nBusiness Question 3 Answer: {top_channel} generated the most revenue at ${top_channel_revenue:,.2f}.")
 # Finding - The Website and Mobile App channels combined generated approximately $1.67 million in revenue, accounting for nearly double the revenue than  Reseller and Box Office channels combined for ($870,000).  
 
-channel_counts = df["sales_channel"].value_counts()
+channel_counts = df.groupby("sales_channel").size().sort_values(ascending=False)
+
+print("\nTransactions by Sales Channel:")
+print(channel_counts.to_frame(name="Transaction Count"))
 
 plt.figure(figsize=(8, 5))
 channel_counts.plot(kind="bar")
-
 plt.title("Number of Transactions by Sales Channel")
 plt.xlabel("Sales Channel")
 plt.ylabel("Transaction Count")
