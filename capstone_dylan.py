@@ -135,5 +135,18 @@ plt.show()
 
 # Finding - The Website and Mobile App channels combined generated approximately $1.67 million in revenue, accounting for nearly double the revenue than  Reseller and Box Office channels combined for ($870,000).  
 
+channel_counts = df["sales_channel"].value_counts()
+
+plt.figure(figsize=(8, 5))
+channel_counts.plot(kind="bar")
+
+plt.title("Number of Transactions by Sales Channel")
+plt.xlabel("Sales Channel")
+plt.ylabel("Transaction Count")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.savefig("charts/transactions_by_channel.png", dpi=150)
+plt.show()
+
 df.to_csv("data/clean_data.csv", index=False)
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
