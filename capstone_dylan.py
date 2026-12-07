@@ -89,6 +89,11 @@ plt.tight_layout()
 plt.savefig("charts/revenue_by_event_type.png", dpi=150)
 plt.show()
 
+top_event = revenue_by_event.idxmax()
+top_revenue = revenue_by_event.max()
+
+print(f"\nBusiness Question 1 Answer: {top_event} generated the most revenue at ${top_revenue:,.2f}.")
+
 # Finding - Concert events generated approximately $1.26 million in revenue, which is more than three times more than Hockey events ($400,000) and more than seven times more than Family Show events ($170,000).  
 
 
@@ -110,6 +115,11 @@ plt.ticklabel_format(style="plain", axis="y")
 plt.tight_layout()
 plt.savefig("charts/monthly_revenue.png", dpi= 150)
 plt.show()
+
+best_month = monthly_revenue.idxmax()
+best_month_revenue = monthly_revenue.max()
+
+print(f"\nBusiness Question 2 Answer: Month {best_month} generated the highest revenue at ${best_month_revenue:,.2f}.")
 
 # Finding - Months 4, 6, 7 and 9 were the strongest-performing months, each generating around $245,000 or more in revenue, while Months 3, 8, 10, 11 and 12 remained below $200,000.  
  
@@ -133,6 +143,10 @@ plt.tight_layout()
 plt.savefig("charts/sales_channel_revenue.png", dpi = 150)
 plt.show()
 
+top_channel = channel_revenue.idxmax()
+top_channel_revenue = channel_revenue.max()
+
+print(f"\nBusiness Question 3 Answer: {top_channel} generated the most revenue at ${top_channel_revenue:,.2f}.")
 # Finding - The Website and Mobile App channels combined generated approximately $1.67 million in revenue, accounting for nearly double the revenue than  Reseller and Box Office channels combined for ($870,000).  
 
 channel_counts = df["sales_channel"].value_counts()
@@ -147,6 +161,11 @@ plt.xticks(rotation=0)
 plt.tight_layout()
 plt.savefig("charts/transactions_by_channel.png", dpi=150)
 plt.show()
+
+most_used_channel = channel_counts.idxmax()
+most_transactions = channel_counts.max()
+
+print(f"\nBusiness Question 3 Answer: {most_used_channel} processed the most transactions with {most_transactions:,} purchases.")
 
 df.to_csv("data/clean_data.csv", index=False)
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
